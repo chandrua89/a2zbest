@@ -1,7 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Loan Prepayment vs SIP Calculator India | A2ZBest</title><meta name="description" content="Free home loan prepayment vs SIP calculator. Compare interest saved, loan tenure reduction and potential SIP value using your own numbers."><link rel="canonical" href="https://a2zbest.com/tools/home-loan-vs-sip/"><link rel="icon" href="/assets/a2zbest-icon.png"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="stylesheet" href="/assets/styles.css"><style>
-.calc-shell{background:linear-gradient(145deg,#06101d,#0b2540);padding:54px 0 72px;color:#fff}.calc-head{max-width:840px}.calc-head h1{font:700 clamp(38px,5vw,62px)/1.02 Georgia,serif;margin:10px 0 16px}.calc-head p{color:#aebccb;line-height:1.7}.calc-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;margin-top:30px}.calc-panel,.result-panel{border-radius:24px;padding:22px}.calc-panel{background:#fff;color:#11233a}.result-panel{background:linear-gradient(160deg,#0d2b49,#08192c);border:1px solid rgba(231,190,86,.25)}.field{margin:0 0 15px}.field label{display:block;font-size:11px;font-weight:900;color:#607088;margin-bottom:6px}.field input{width:100%;border:1px solid #ddd3bf;border-radius:12px;padding:13px 14px;font-size:16px;outline:0}.field input:focus{border-color:#c99d3d;box-shadow:0 0 0 3px rgba(201,157,61,.1)}.calc-run{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;background:linear-gradient(135deg,#d5a542,#f0cf75);color:#071522;cursor:pointer}.result-title{color:#ebc966;font-size:10px;letter-spacing:.16em;font-weight:900}.result-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.result-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:15px}.result-card small{display:block;color:#91a3b5;font-size:10px}.result-card strong{display:block;font-size:22px;margin-top:5px}.decision-box{margin-top:12px;border-radius:17px;background:#fff8e7;color:#102039;padding:17px}.decision-box b{display:block;color:#926b21;margin-bottom:5px}.decision-box p{margin:0;font-size:13px;line-height:1.55}.calc-note{margin-top:14px;color:#8193a7;font-size:10px;line-height:1.5}@media(max-width:800px){.calc-grid{grid-template-columns:1fr}.result-cards{grid-template-columns:1fr 1fr}}@media(max-width:480px){.result-cards{grid-template-columns:1fr}.calc-shell{padding-top:36px}}
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home Loan Prepayment vs SIP Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://a2zbest.com/tools/home-loan-vs-sip/","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script></head><body><header class="header"><div class="container nav"><a class="brand" href="/"></a><nav class="links"><a href="/tools/">Money Tools</a><a href="/in/home-kitchen/">Shop Smarter</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav><a class="btn primary" href="/tools/">All tools</a></div></header><main><section class="calc-shell"><div class="container"><div class="calc-head"><span class="home-kicker">FREE A2ZBEST MONEY TOOL</span><h1>Prepay your home loan<br>or invest the extra money?</h1><p>Compare both paths with the same monthly amount. This calculator estimates loan interest saved and potential SIP value using your assumptions.</p></div><div class="calc-grid"><div class="calc-panel"><div class="field"><label>OUTSTANDING LOAN BALANCE (₹)</label><input id="principal" type="number" value="2000000" min="1"></div><div class="field"><label>HOME LOAN INTEREST (% PER YEAR)</label><input id="rate" type="number" value="8.5" step=".1" min="0"></div><div class="field"><label>REMAINING LOAN TENURE (YEARS)</label><input id="years" type="number" value="20" min="1"></div><div class="field"><label>EXTRA MONEY AVAILABLE EACH MONTH (₹)</label><input id="extra" type="number" value="5000" min="0"></div><div class="field"><label>EXPECTED SIP RETURN (% PER YEAR)</label><input id="sipRate" type="number" value="12" step=".1" min="0"></div><button class="calc-run" onclick="calculate()">Compare both paths →</button></div><div class="result-panel"><div class="result-title">YOUR ESTIMATED COMPARISON</div><div class="result-cards"><div class="result-card"><small>REGULAR EMI</small><strong id="emi">—</strong></div><div class="result-card"><small>INTEREST SAVED BY PREPAYING</small><strong id="saved">—</strong></div><div class="result-card"><small>LOAN TENURE WITH EXTRA PAYMENT</small><strong id="newTenure">—</strong></div><div class="result-card"><small>POTENTIAL SIP VALUE</small><strong id="sipValue">—</strong></div></div><div class="decision-box"><b>A2Z quick view</b><p id="decision">Enter your numbers and compare the two paths.</p></div><div class="calc-note">This is an educational estimate. SIP returns are market-linked and not guaranteed. Taxes, charges, changing interest rates and lender rules are not included.</div></div></div></div></section></main><footer class="footer home-footer"><div class="container footer-grid"><div><a class="brand" href="/"></a><p>Smarter money and shopping decisions in seconds.</p></div><div class="footer-links"><a href="/tools/">Money Tools</a><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a><a href="/terms/">Disclaimer</a></div><div class="disclosure"><b>Educational use</b><p>This calculator is not investment or financial advice.</p></div></div></footer><script>
-const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-function calcLoan(P,annual,months,payment){let r=annual/1200;if(r===0){let m=Math.ceil(P/payment);return{months:m,interest:0}}let bal=P,interest=0,m=0;while(bal>0.01&&m<months*5){let i=bal*r;interest+=i;bal-=Math.max(0,payment-i);m++;if(payment<=i)return{months:Infinity,interest:Infinity}}return{months:m,interest}}
-function calculate(){let P=+principal.value,r=+rate.value,n=Math.round(+years.value*12),x=+extra.value,sr=+sipRate.value;if(P<=0||n<=0||r<0||x<0||sr<0)return;let mr=r/1200;let emi=mr===0?P/n:P*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1);let base=calcLoan(P,r,n,emi);let pre=calcLoan(P,r,n,emi+x);let saved=Math.max(0,base.interest-pre.interest);let sipM=sr/1200;let sip=sipM===0?x*n:x*((Math.pow(1+sipM,n)-1)/sipM)*(1+sipM);document.getElementById('emi').textContent=fmt(emi);document.getElementById('saved').textContent=fmt(saved);document.getElementById('newTenure').textContent=(pre.months/12).toFixed(1)+' years';document.getElementById('sipValue').textContent=fmt(sip);let yrsSaved=(n-pre.months)/12;let msg='Prepaying could shorten the loan by about '+yrsSaved.toFixed(1)+' years and save about '+fmt(saved)+' in interest. Investing ₹'+Math.round(x).toLocaleString('en-IN')+'/month for '+years.value+' years at an assumed '+sr+'% could grow to about '+fmt(sip)+'. The better choice depends on risk tolerance, taxes, liquidity and whether the assumed return is realistic.';document.getElementById('decision').textContent=msg}calculate();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Loan Prepayment vs SIP Calculator India | A2ZBest</title>
+<meta name="description" content="Free home loan prepayment vs SIP calculator for India. Compare EMI, interest saved, loan tenure reduction and potential SIP value with easy Thousand, Lakh and Crore inputs.">
+<link rel="canonical" href="https://a2zbest.com/tools/home-loan-vs-sip/">
+<link rel="icon" href="/assets/a2zbest-icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+:root{--calc-bg:#061321;--calc-panel:#0b2238;--calc-panel2:#0e2b48;--calc-gold:#e5b74e;--calc-gold2:#f6d879;--calc-line:rgba(238,195,92,.28);--calc-muted:#95a8ba;--calc-cream:#fff7e5;--calc-green:#35b779}
+*{box-sizing:border-box}
+.money-page{background:#061321;color:#fff}
+.money-page .header{background:#071522;border-bottom:1px solid rgba(229,183,78,.18);box-shadow:none}
+.money-page .header .links a{color:#d9e2eb}
+.calc-shell{min-height:100vh;padding:44px 0 64px;background:
+radial-gradient(circle at 82% 9%,rgba(32,91,139,.24),transparent 28%),
+radial-gradient(circle at 9% 76%,rgba(229,183,78,.10),transparent 24%),
+linear-gradient(145deg,#050d17,#082039 60%,#071522)}
+.calc-head{text-align:center;max-width:980px;margin:0 auto 26px}
+.calc-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--calc-gold2);font-size:11px;font-weight:900;letter-spacing:.16em}
+.calc-kicker:before,.calc-kicker:after{content:"";width:34px;height:1px;background:var(--calc-gold)}
+.calc-head h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5vw,64px);line-height:1;margin:10px 0 12px;letter-spacing:-.04em}
+.calc-head h1 span{color:var(--calc-gold2)}
+.calc-head p{margin:0 auto;color:#afbecc;max-width:810px;font-size:15px;line-height:1.65}
+.benefit-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.benefit-row span{padding:9px 13px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:999px;color:#d7e1ea;font-size:11px;font-weight:800}
+.calc-workspace{display:grid;grid-template-columns:1fr 1fr 330px;gap:14px;align-items:stretch}
+.input-card,.money-art,.results-wrap{border:1px solid var(--calc-line);border-radius:22px;background:linear-gradient(155deg,rgba(15,45,73,.97),rgba(7,25,43,.98));box-shadow:0 22px 65px rgba(0,0,0,.2)}
+.input-card{padding:20px}
+.card-title{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.card-title .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(238,195,92,.34);background:#081a2b;color:var(--calc-gold2);font-size:19px;font-weight:900}
+.card-title h2{font-family:Georgia,serif;color:#f5d274;font-size:24px;margin:0}.card-title p{margin:2px 0 0;color:#91a5b8;font-size:11px}
+.field{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.field:last-child{border-bottom:0}
+.field label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:#f3f6f8;margin-bottom:5px}
+.field .hint{font-size:9px;color:#8298ac;margin-bottom:8px}
+.money-entry{display:grid;grid-template-columns:1fr 112px;gap:8px}
+.field input,.field select{width:100%;height:43px;border:1px solid rgba(218,225,232,.28);border-radius:10px;background:#fbfcfd;color:#102039;padding:0 12px;font-size:15px;font-weight:800;outline:0}
+.field input:focus,.field select:focus{border-color:#e3b54c;box-shadow:0 0 0 3px rgba(227,181,76,.12)}
+.field select{cursor:pointer}
+.formatted{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:9px;color:#8ea3b6}
+.formatted b{color:#f1cd6b;font-size:10px}
+.quick-units{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.quick-units button{border:1px solid rgba(231,188,80,.35);background:transparent;color:#d6e0e9;padding:5px 9px;border-radius:999px;font-size:9px;font-weight:800;cursor:pointer}
+.quick-units button:hover{background:#e3b64e;color:#0a1a2b}
+.money-art{position:relative;overflow:hidden;min-height:450px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end}
+.money-art:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(226,179,69,.2),transparent 68%);top:-55px;right:-55px}
+.art-copy{position:absolute;top:20px;left:20px;right:20px;z-index:2}
+.art-copy span{font-size:9px;letter-spacing:.15em;color:#e6bf5d;font-weight:900}.art-copy h3{font-family:Georgia,serif;font-size:28px;line-height:1.05;margin:6px 0;color:#fff}.art-copy p{font-size:10px;line-height:1.5;color:#8fa4b8}
+.jar-scene{height:265px;position:relative}
+.house{position:absolute;left:10px;bottom:24px;width:120px;height:92px;background:linear-gradient(145deg,#e7d5ae,#af7d40);clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);filter:drop-shadow(0 15px 18px rgba(0,0,0,.28))}
+.house:after{content:"";position:absolute;width:26px;height:44px;bottom:0;left:47px;background:#5d3b22;border:3px solid #f1d685}
+.jar{position:absolute;right:18px;bottom:18px;width:145px;height:185px;border:4px solid rgba(231,241,248,.55);border-top:8px solid rgba(231,241,248,.7);border-radius:20px 20px 32px 32px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.22),rgba(255,255,255,.05));box-shadow:inset 0 -50px 60px rgba(218,165,53,.12),0 20px 35px rgba(0,0,0,.25)}
+.jar:before{content:"SIP";position:absolute;top:72px;left:31px;width:78px;text-align:center;padding:8px 0;border-radius:9px;background:linear-gradient(#f7dc8c,#d8a63d);color:#15263a;font-family:Georgia,serif;font-weight:900;font-size:21px}
+.coin{position:absolute;width:44px;height:16px;border-radius:50%;background:linear-gradient(#ffd978,#bc8120);border:1px solid #f9d873;box-shadow:0 5px 8px rgba(0,0,0,.2)}
+.c1{right:29px;bottom:29px}.c2{right:72px;bottom:37px}.c3{right:45px;bottom:53px}.c4{right:87px;bottom:67px}.c5{right:20px;bottom:79px}
+.note{position:absolute;width:55px;height:29px;background:#a8c889;border:1px solid #d7e7b8;border-radius:3px;transform:rotate(-12deg);right:60px;bottom:102px;opacity:.9}.note:after{content:"₹";position:absolute;inset:0;display:grid;place-items:center;color:#365b39;font-weight:900}
+.sprout{position:absolute;right:80px;bottom:184px;width:5px;height:58px;background:#79b753;border-radius:4px;transform:rotate(-3deg)}
+.sprout:before,.sprout:after{content:"";position:absolute;width:37px;height:19px;background:#77bd45;border-radius:100% 0 100% 0;top:6px}
+.sprout:before{right:2px;transform:rotate(-24deg)}.sprout:after{left:3px;top:25px;transform:scaleX(-1) rotate(-24deg)}
+.growth{position:absolute;right:4px;top:66px;width:105px;height:105px;border-top:4px solid #efc65f;border-right:4px solid #efc65f;border-radius:0 50% 0 0;transform:rotate(-12deg);opacity:.85}.growth:after{content:"↗";position:absolute;right:-17px;top:-20px;color:#f3cf6c;font-size:38px;font-weight:900}
+.art-caption{position:relative;z-index:3;text-align:center;color:#d8e3eb;font-size:10px}
+.results-wrap{margin-top:14px;padding:20px}
+.results-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.results-head h2{font-family:Georgia,serif;color:#f1cd6b;font-size:27px;margin:0}.results-head p{font-size:10px;color:#8ca0b4;margin:4px 0 0}
+.results-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.result-card{background:linear-gradient(145deg,#153b5e,#0b2945);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:15px;min-height:110px}
+.result-card small{display:block;color:#98aabd;font-size:9px;line-height:1.35}.result-card strong{display:block;font-size:22px;margin-top:8px;color:#fff}.result-card.gold strong{color:#f2cf70}
+.quick-view{display:grid;grid-template-columns:1.5fr .9fr;gap:12px;margin-top:12px}
+.decision-box{border-radius:16px;background:linear-gradient(100deg,rgba(37,139,91,.19),rgba(17,74,57,.13));border:1px solid rgba(57,188,124,.33);padding:15px;color:#e8f6ef}.decision-box b{display:block;color:#79daa7;margin-bottom:5px;font-size:11px}.decision-box p{margin:0;font-size:11px;line-height:1.55}
+.a2z-box{border-radius:16px;background:var(--calc-cream);color:#102039;padding:15px}.a2z-box b{display:block;color:#8a6520;margin-bottom:5px}.a2z-box p{margin:0;font-size:11px;line-height:1.55}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:16px}.calc-run,.reset-btn{border-radius:13px;padding:13px 24px;font-weight:900;cursor:pointer}.calc-run{border:1px solid #f3d575;background:linear-gradient(135deg,#d9a83d,#f4d477);color:#071522;min-width:300px}.reset-btn{border:1px solid rgba(239,198,92,.42);background:#0b2138;color:#e8edf2}.calc-run:hover,.reset-btn:hover{transform:translateY(-1px)}
+.calc-note{text-align:center;margin-top:13px;color:#7e91a4;font-size:9px;line-height:1.5}
+@media(max-width:1080px){.calc-workspace{grid-template-columns:1fr 1fr}.money-art{grid-column:1/-1;min-height:300px}.jar-scene{height:225px}.results-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.calc-shell{padding:32px 0 50px}.calc-head{text-align:left}.calc-kicker:after{display:none}.benefit-row{justify-content:flex-start}.calc-workspace{grid-template-columns:1fr}.money-art{grid-column:auto;min-height:315px}.results-grid{grid-template-columns:1fr 1fr}.quick-view{grid-template-columns:1fr}.actions{display:grid}.calc-run{min-width:0;width:100%}.reset-btn{width:100%}.money-page .links{display:none}}
+@media(max-width:470px){.money-entry{grid-template-columns:1fr 100px}.results-grid{grid-template-columns:1fr}.input-card,.results-wrap,.money-art{border-radius:18px}.card-title h2{font-size:21px}.calc-head h1{font-size:41px}.jar-scene{transform:scale(.92);transform-origin:center bottom}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home Loan Prepayment vs SIP Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://a2zbest.com/tools/home-loan-vs-sip/","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body class="money-page">
+<header class="header"><div class="container nav"><a class="brand" href="/" aria-label="A2ZBest home"></a><nav class="links"><a href="/tools/">Money Tools</a><a href="/in/home-kitchen/">Shop Smarter</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav><a class="btn primary" href="/tools/">All tools</a></div></header>
+<main><section class="calc-shell"><div class="container">
+<div class="calc-head"><span class="calc-kicker">A2ZBEST MONEY SMARTER</span><h1>Home Loan <span>vs SIP</span> Calculator</h1><p>Compare paying your home loan faster with investing the extra money in a SIP. Use simple Indian units—Thousand, Lakh or Crore—without counting zeros.</p><div class="benefit-row"><span>⌂ Lower debt sooner</span><span>↗ Build long-term wealth</span><span>⚖ Compare with your own assumptions</span></div></div>
+
+<div class="calc-workspace">
+<section class="input-card"><div class="card-title"><div class="ico">⌂</div><div><h2>Home Loan Details</h2><p>Your current loan and prepayment plan</p></div></div>
+<div class="field"><label>Outstanding Loan Balance (₹)</label><div class="hint">Enter a simple number and choose its unit, or select Rupees to type the full amount.</div><div class="money-entry"><input id="principalInput" type="number" value="20" min="0" step="0.01" oninput="refreshMoney('principal')"><select id="principalUnit" onchange="refreshMoney('principal')"><option value="1">Rupees</option><option value="1000">Thousand</option><option value="100000" selected>Lakh</option><option value="10000000">Crore</option></select></div><div class="formatted"><span>Actual amount</span><b id="principalFormatted">₹20,00,000</b></div><div class="quick-units"><button type="button" onclick="setUnit('principal',1000)">Thousand</button><button type="button" onclick="setUnit('principal',100000)">Lakh</button><button type="button" onclick="setUnit('principal',10000000)">Crore</button></div></div>
+<div class="field"><label>Home Loan Interest (% per year)</label><div class="hint">Current annual interest rate</div><input id="rate" type="number" value="8.5" step=".1" min="0"></div>
+<div class="field"><label>Remaining Loan Tenure (years)</label><div class="hint">Time left on your current loan</div><input id="years" type="number" value="20" min="1"></div>
+<div class="field"><label>Extra Monthly Amount for Prepayment (₹)</label><div class="hint">Additional amount you can pay to the loan every month</div><div class="money-entry"><input id="extraInput" type="number" value="5" min="0" step="0.01" oninput="refreshMoney('extra')"><select id="extraUnit" onchange="refreshMoney('extra')"><option value="1">Rupees</option><option value="1000" selected>Thousand</option><option value="100000">Lakh</option><option value="10000000">Crore</option></select></div><div class="formatted"><span>Actual amount</span><b id="extraFormatted">₹5,000</b></div><div class="quick-units"><button type="button" onclick="setUnit('extra',1000)">Thousand</button><button type="button" onclick="setUnit('extra',100000)">Lakh</button><button type="button" onclick="setUnit('extra',10000000)">Crore</button></div></div>
+</section>
+
+<section class="input-card"><div class="card-title"><div class="ico">₹</div><div><h2>SIP Investment Details</h2><p>Your investment assumptions</p></div></div>
+<div class="field"><label>Monthly SIP Amount (₹)</label><div class="hint">Amount you plan to invest every month</div><div class="money-entry"><input id="sipInput" type="number" value="5" min="0" step="0.01" oninput="refreshMoney('sip')"><select id="sipUnit" onchange="refreshMoney('sip')"><option value="1">Rupees</option><option value="1000" selected>Thousand</option><option value="100000">Lakh</option><option value="10000000">Crore</option></select></div><div class="formatted"><span>Actual amount</span><b id="sipFormatted">₹5,000</b></div><div class="quick-units"><button type="button" onclick="setUnit('sip',1000)">Thousand</button><button type="button" onclick="setUnit('sip',100000)">Lakh</button><button type="button" onclick="setUnit('sip',10000000)">Crore</button></div></div>
+<div class="field"><label>Expected SIP Return (% per year)</label><div class="hint">Your assumed annualized return—not a guaranteed return</div><input id="sipRate" type="number" value="10" step=".1" min="0"></div>
+<div class="field"><label>Investment Duration (years)</label><div class="hint">How long you plan to continue the SIP</div><input id="sipYears" type="number" value="20" min="1"></div>
+<div class="field"><label>Comparison Tip</label><div class="hint">For a like-for-like comparison, keep Monthly SIP Amount equal to your Extra Monthly Prepayment Amount.</div><button type="button" class="reset-btn" style="width:100%;padding:10px" onclick="matchAmounts()">Use same monthly amount for SIP</button></div>
+</section>
+
+<aside class="money-art"><div class="art-copy"><span>VISUALISE THE TWO PATHS</span><h3>Debt down.<br>Wealth up.</h3><p>Your extra monthly cash can reduce debt, build investments, or be split between both.</p></div><div class="jar-scene"><div class="growth"></div><div class="house"></div><div class="jar"></div><div class="note"></div><div class="coin c1"></div><div class="coin c2"></div><div class="coin c3"></div><div class="coin c4"></div><div class="coin c5"></div><div class="sprout"></div></div><div class="art-caption">A visual reminder: liquidity, risk and peace of mind matter—not only the biggest number.</div></aside>
+</div>
+
+<section class="results-wrap">
+<div class="results-head"><div><h2>Your Comparison Results</h2><p>Loan prepayment and SIP shown side-by-side from the assumptions above.</p></div></div>
+<div class="results-grid">
+<div class="result-card"><small>REGULAR EMI</small><strong id="emi">—</strong></div>
+<div class="result-card gold"><small>INTEREST SAVED BY PREPAYING</small><strong id="saved">—</strong></div>
+<div class="result-card"><small>LOAN TENURE WITH EXTRA PAYMENT</small><strong id="newTenure">—</strong></div>
+<div class="result-card gold"><small>POTENTIAL SIP VALUE</small><strong id="sipValue">—</strong></div>
+<div class="result-card"><small>TOTAL SIP CONTRIBUTED</small><strong id="sipContrib">—</strong></div>
+</div>
+<div class="quick-view"><div class="decision-box"><b>⚖ Side-by-side view</b><p id="decision">Enter your numbers and compare the two paths.</p></div><div class="a2z-box"><b>A2Z quick view</b><p id="quick">Use the same monthly amount on both sides for the cleanest comparison.</p></div></div>
+<div class="actions"><button class="calc-run" onclick="calculate()">▣ Compare Both Paths →</button><button class="reset-btn" onclick="resetCalc()">↻ Reset Values</button></div>
+<div class="calc-note">Educational estimate only. SIP returns are market-linked and not guaranteed. Taxes, charges, lender-specific prepayment rules, rate changes and opportunity costs are not included. This is not financial advice.</div>
+</section>
+</div></section></main>
+<footer class="footer home-footer"><div class="container footer-grid"><div><a class="brand" href="/"></a><p>Smarter money and shopping decisions in seconds.</p></div><div class="footer-links"><a href="/tools/">Money Tools</a><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a><a href="/terms/">Disclaimer</a></div><div class="disclosure"><b>Educational use</b><p>This calculator is not investment or financial advice.</p></div></div></footer>
+
+<script>
+const fmt=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+function val(prefix){return (+document.getElementById(prefix+'Input').value||0)*(+document.getElementById(prefix+'Unit').value||1)}
+function refreshMoney(prefix){document.getElementById(prefix+'Formatted').textContent=fmt(val(prefix))}
+function setUnit(prefix,m){document.getElementById(prefix+'Unit').value=String(m);refreshMoney(prefix)}
+function matchAmounts(){const e=val('extra'),unit=+sipUnit.value;sipInput.value=(e/unit).toFixed(e%unit===0?0:2);refreshMoney('sip');calculate()}
+function calcLoan(P,annual,months,payment){let r=annual/1200;if(r===0)return{months:Math.ceil(P/payment),interest:0};let bal=P,interest=0,m=0;while(bal>0.01&&m<months*6){let i=bal*r;if(payment<=i)return{months:Infinity,interest:Infinity};interest+=i;bal-=Math.max(0,payment-i);m++}return{months:m,interest}}
+function calculate(){
+ const P=val('principal'),r=+rate.value,n=Math.round(+years.value*12),extra=val('extra'),sipAmt=val('sip'),sr=+sipRate.value,sn=Math.round(+sipYears.value*12);
+ if(P<=0||n<=0||r<0||extra<0||sipAmt<0||sr<0||sn<=0)return;
+ const mr=r/1200,emi=mr===0?P/n:P*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1);
+ const base=calcLoan(P,r,n,emi),pre=calcLoan(P,r,n,emi+extra),saved=Math.max(0,base.interest-pre.interest);
+ const sipM=sr/1200,sip=sipM===0?sipAmt*sn:sipAmt*((Math.pow(1+sipM,sn)-1)/sipM)*(1+sipM);
+ const contrib=sipAmt*sn,yrsSaved=(n-pre.months)/12;
+ document.getElementById('emi').textContent=fmt(emi);
+ document.getElementById('saved').textContent=fmt(saved);
+ document.getElementById('newTenure').textContent=isFinite(pre.months)?(pre.months/12).toFixed(1)+' years':'Not viable';
+ document.getElementById('sipValue').textContent=fmt(sip);
+ document.getElementById('sipContrib').textContent=fmt(contrib);
+ document.getElementById('decision').textContent='With '+fmt(extra)+'/month extra toward the loan, this estimate shortens the remaining tenure by about '+Math.max(0,yrsSaved).toFixed(1)+' years and saves about '+fmt(saved)+' in interest. A '+fmt(sipAmt)+'/month SIP for '+(+sipYears.value).toFixed(0)+' years at an assumed '+sr+'% produces an estimated corpus of '+fmt(sip)+'.';
+ document.getElementById('quick').textContent=Math.abs(extra-sipAmt)<1?'You are comparing the same monthly outflow on both paths. Now consider liquidity, risk tolerance, taxes and peace of mind before deciding.':'Your prepayment and SIP monthly amounts are different. Use “same monthly amount” above if you want a cleaner like-for-like comparison.';
+}
+function resetCalc(){principalInput.value=20;principalUnit.value='100000';rate.value=8.5;years.value=20;extraInput.value=5;extraUnit.value='1000';sipInput.value=5;sipUnit.value='1000';sipRate.value=10;sipYears.value=20;['principal','extra','sip'].forEach(refreshMoney);calculate()}
+['rate','years','sipRate','sipYears'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+['principalInput','principalUnit','extraInput','extraUnit','sipInput','sipUnit'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+['principalUnit','extraUnit','sipUnit'].forEach(id=>document.getElementById(id).addEventListener('change',calculate));
+['principal','extra','sip'].forEach(refreshMoney);calculate();
+</script>
+</body></html>
