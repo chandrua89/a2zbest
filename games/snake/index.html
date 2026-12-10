@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06140d">
+  <title>Snake Game Online Free | A2ZBest Games</title>
+  <meta name="description" content="Play the classic Snake game online free on A2ZBest. Mobile-friendly controls, score challenges and a modern premium Snake experience.">
+  <link rel="canonical" href="https://a2zbest.com/games/snake/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A2ZBest">
+  <meta property="og:title" content="Snake Game Online Free | A2ZBest Games">
+  <meta property="og:description" content="Play the classic Snake game online free on A2ZBest. Mobile-friendly controls, score challenges and a modern premium Snake experience.">
+  <meta property="og:url" content="https://a2zbest.com/games/snake/">
+  <meta property="og:image" content="https://a2zbest.com/games/snake/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/a2zbest-mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Snake (A2ZBest Games)","url":"https://a2zbest.com/games/snake/","description":"Classic Snake game with wraparound edges, egg pickups and milestone celebrations. Free to play in the browser.","genre":"Arcade","gamePlatform":["Web browser","Mobile web"],"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"A2ZBest","url":"https://a2zbest.com/"}}</script>
+</head>
+<body>
+  <canvas id="jungle" aria-hidden="true"></canvas>
+  <div class="shafts" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div id="app">
+    <div class="a2z-bar">
+      <a class="a2z-brand" href="/games/" aria-label="A2ZBest Games"><img src="assets/a2zbest-mark.png" alt="" width="28" height="28"><span>A2ZBest <b>Games</b></span></a>
+      <a class="a2z-back" href="/">← Back to A2ZBest</a>
+    </div>
+
+    <header class="hud">
+      <h1 class="brand">Snake Hunt</h1>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span>Score</span><b id="score">0</b></div>
+        <div class="stat"><span>High score</span><b id="best">0</b></div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Turn sound off" aria-pressed="false">🔊</button>
+        <button id="btn-menu" class="icon-btn" type="button" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <div id="board-wrap">
+        <canvas id="board" aria-label="Snake game board"></canvas>
+        <div id="toast" class="toast" role="status"></div>
+
+        <section id="screen-start" class="overlay" aria-labelledby="start-title">
+          <div class="panel">
+            <h2 id="start-title" class="title">Snake Hunt</h2>
+            <p class="tagline">Hunt the eggs. Rule the jungle.</p>
+            <button id="btn-play" class="btn primary big" type="button">Play</button>
+            <ul class="how">
+              <li>Eat eggs to grow — each egg is 1 point.</li>
+              <li>Edges wrap around: go off one side, come back on the other.</li>
+              <li>Only hitting your own body ends the game.</li>
+              <li>Rewards at 10, 25, 50 and 100 eggs.</li>
+            </ul>
+            <p class="controls-hint"><span class="kbd-only">Arrow keys / WASD to steer · Space to start · P to pause</span><span class="touch-only">Swipe the board or use the arrows below</span></p>
+          </div>
+        </section>
+
+        <section id="screen-paused" class="overlay" hidden>
+          <div class="panel">
+            <h2>Paused</h2>
+            <button id="btn-resume" class="btn primary big" type="button">Resume</button>
+          </div>
+        </section>
+
+        <section id="screen-results" class="overlay" hidden aria-labelledby="res-title">
+          <div class="panel results">
+            <h2 id="res-title">Game over</h2>
+            <div id="res-pb" class="pb-badge" hidden>★ New High Score</div>
+            <div class="res-score"><b id="res-score">0</b><span>eggs</span></div>
+            <div id="res-tier" class="tier-badge" hidden></div>
+            <p id="res-next" class="next-goal"></p>
+            <div class="res-lines"><div><span>High score</span><b id="res-best">0</b></div></div>
+            <button id="btn-again" class="btn primary big" type="button">Play Again</button>
+            <div class="share-row">
+              <button id="btn-share" class="btn small" type="button">Share Score</button>
+              <button id="btn-download" class="btn small ghost" type="button">Download Scorecard</button>
+              <button id="btn-copy" class="btn small ghost" type="button">Copy Link</button>
+            </div>
+            <p class="fine">High score is saved on this device only.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <nav id="dpad" class="dpad" aria-label="Direction controls">
+      <button class="dir up" data-dir="U" type="button" aria-label="Up">▲</button>
+      <button class="dir left" data-dir="L" type="button" aria-label="Left">◀</button>
+      <button class="dir right" data-dir="R" type="button" aria-label="Right">▶</button>
+      <button class="dir down" data-dir="D" type="button" aria-label="Down">▼</button>
+    </nav>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <dialog id="dlg-menu" class="dlg">
+    <div class="dlg-head"><h2>Settings</h2><button class="icon-btn" data-close type="button" aria-label="Close">✕</button></div>
+    <div class="menu-list">
+      <label class="toggle"><span>Sound</span><input id="m-sound" type="checkbox"></label>
+      <label class="toggle"><span>Reduced motion</span><input id="m-motion" type="checkbox"></label>
+      <label class="toggle"><span>On-screen arrow buttons</span><input id="m-dpad" type="checkbox"></label>
+      <p class="fine"><a href="/games/">All games</a> · <a href="/privacy/">Privacy</a> · <a href="/">A2ZBest home</a></p>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This game needs JavaScript.</p></noscript>
+  <script src="game.js" defer></script>
+</body>
+</html>
