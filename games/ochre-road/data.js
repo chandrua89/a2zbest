@@ -1,0 +1,17 @@
+// Everyone you can play, every car you can drive, and what things cost.
+export const FAMILY = ['Milo', 'Imani', 'Ren', 'Pip', 'Bea'];
+// stats are 1 to 5: speed, grip, repair, charm
+export const CLASSES = {
+  Milo: ['Family Driver', [3, 4, 2, 4], 'Family mood drops half as fast.', { mood: .5 }], Imani: ['Navigator', [3, 4, 2, 3], 'Uses 30% less fuel.', { fuel: .7 }], Ren: ['Beat Maker', [3, 3, 2, 4], 'Wider timing in the dance.', { beat: 1.5 }], Pip: ['Spotter', [2, 3, 1, 5], 'Earns $10 for every photo.', { photo: 10 }], Bea: ['Bargain Hunter', [2, 3, 2, 5], 'Everything costs 25% less.', { price: .75 }],
+  Sol: ['Party Host', [3, 2, 1, 5], 'Mood climbs twice as fast.', { cheer: 2 }], Tess: ['Mechanic', [3, 3, 5, 2], 'Free repairs, and 25% less damage.', { repair: 0, dmg: .75 }], Hugo: ['Shopkeeper', [2, 3, 2, 4], 'Starts with $50 more.', { cash: 50 }], Nia: ['Rally Racer', [5, 4, 3, 2], '12% more engine power.', { power: 1.12 }], Kit: ['Race Marshal', [4, 5, 2, 2], '12% more grip on every surface.', { grip: 1.12 }],
+  Ari: ['Photographer', [3, 3, 2, 4], 'Photos score one star higher.', { shot: 1 }], Lou: ['Dancer', [4, 2, 1, 4], 'Runs 30% faster on foot.', { run: 1.3 }], Noa: ['Medic', [3, 3, 3, 4], 'Mood recovers after every crash.', { heal: 1 }],
+};
+// need = stars to unlock; speed, grip, strength 1 to 5
+export const CARS = {
+  Wagon: ['Family wagon', 0, [3, 3, 3]], City_compact: ['City compact', 2, [2, 4, 1]], Compact_hatchback: ['Compact hatchback', 2, [2, 4, 2]], Boxy_sedan: ['Boxy sedan', 4, [2, 3, 3]], Compact_sedan: ['Compact sedan', 4, [3, 3, 2]], Family_sedan: ['Family sedan', 5, [3, 3, 3]], Old_station_wagon: ['Old station wagon', 5, [2, 3, 4]], Minivan: ['Minivan', 6, [2, 3, 4]], Small_crossover: ['Small crossover', 7, [3, 4, 3]], Hybrid_hatchback: ['Hybrid hatchback', 8, [3, 4, 2]], Pickup_truck: ['Pickup truck', 9, [3, 3, 4]], Full_size_sedan: ['Full-size sedan', 10, [4, 2, 4]], Camper_van: ['Camper van', 10, [2, 2, 5]], Family_SUV: ['Family SUV', 11, [3, 4, 5]], Double_cab_pickup: ['Double cab pickup', 12, [3, 4, 5]], Delivery_van: ['Delivery van', 12, [2, 2, 5]], Utility_truck: ['Utility truck', 13, [2, 3, 5]], Tow_truck: ['Tow truck', 14, [3, 2, 5]], Road_coupe: ['Road coupe', 15, [5, 4, 2]], Rally_hatch: ['Rally hatch', 17, [4, 5, 3]], Desert_buggy: ['Desert buggy', 19, [4, 5, 2]], Rally_coupe: ['Rally coupe', 21, [5, 5, 3]], Trophy_truck: ['Trophy truck', 23, [5, 5, 5]],
+};
+export const SHOP = [['Family_water_pack', 'Family water pack', 10, 'water'], ['Picnic_box', 'Picnic box', 12, 'picnic'], ['Snack_bag', 'Snack bag', 3, 'snack'], ['Patch_kit', 'Patch kit', 8, 'patch'], ['Coolant_jug', 'Coolant', 6, 'coolant'], ['Star_glasses', 'Star glasses', 4, 'glasses']];
+export const HOURS = [7.4, 8.6, 10, 11.3, 12.6, 14, 15.3, 16.6, 17.75];
+export const TITLES = ['Pack the wagon', 'Buy water and fuel', 'Find the Forked Giant', 'Fix a flat', 'Share a picnic', 'Red Rock time trial', 'Climb Echo Ridge', 'Wait out the storm', 'Join the reunion'];
+export const REWARDS = [['Trip_map_reward', 'Trip map'], ['Shop_stamp', 'Shop stamp'], ['Cactus_badge', 'Cactus badge'], ['Repair_badge', 'Repair badge'], ['Photo_frame_reward', 'Photo frame'], ['Paint_stripe_reward', 'Paint stripe'], ['Ridge_stamp', 'Ridge stamp'], ['Diner_sticker', 'Diner sticker'], ['Free_drive_key', 'Free drive']];
+export const BASE = { mood: 1, fuel: 1, beat: 1, photo: 0, price: 1, cheer: 1, repair: 1, dmg: 1, cash: 0, power: 1, grip: 1, shot: 0, run: 1, heal: 0 };
