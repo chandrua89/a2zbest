@@ -1,0 +1,23 @@
+{
+ "name": "Drift Dozen",
+ "short_name": "Drift Dozen",
+ "id": "/games/drift-dozen/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#2b2338",
+ "theme_color": "#17151f",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
