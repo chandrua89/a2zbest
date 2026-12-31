@@ -3,6 +3,7 @@
   "games": [
     {"slug": "snake", "name": "Snake Hunt", "text": "Eat golden eggs, grow longer and climb the world leaderboard.", "thumb": "/games/thumbs/snake.jpg"},
     {"slug": "dino-brick-park", "name": "Dino Brick Park", "text": "Catch dinosaurs, build their park, and run from the T-Rex.", "thumb": "/games/thumbs/dino-brick-park.jpg"},
-    {"slug": "drift-dozen", "name": "Drift Dozen", "text": "Drift and race fast cars through neon cities, snow and jungle.", "thumb": "/games/thumbs/drift-dozen.jpg"}
+    {"slug": "drift-dozen", "name": "Drift Dozen", "text": "Drift and race fast cars through neon cities, snow and jungle.", "thumb": "/games/thumbs/drift-dozen.jpg"},
+    {"slug": "fernfall", "name": "Fernfall", "text": "Shoot, hide and swing through 50 traps to bring Mira home.", "thumb": "/games/thumbs/fernfall.jpg"}
   ]
 }
