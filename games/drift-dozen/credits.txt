@@ -9,18 +9,17 @@ Font: Barlow Condensed by Jeremy Tribby (SIL Open Font License).
 
 CAR MODELS (sketchfab.com)
 CC BY 4.0 = https://creativecommons.org/licenses/by/4.0/
-kulonee: "Low Poly Nissan GTR", "Low Poly Chevrolet Camaro", "Low Poly Ferrari BR20", "Ferrari F599 | Low Poly Stylized", "Honda Civic Type R | Low Poly Stylized" - CC BY 4.0
+kulonee: "Low Poly Nissan GTR", "Low Poly Chevrolet Camaro", "Low Poly Ferrari BR20", "Ferrari F599 | Low Poly Stylized", "Honda Civic Type R | Low Poly Stylized", "Porsche Panamera | Low Poly Stylized" - CC BY 4.0
 kulonee: "BMW M3 | Low-Poly Stylized" - CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); the changed model is shared under the same licence
 Qualix_studio: "Asset of low-poly cars Part 2" (6 cars) - CC BY 4.0
-Han66st: "Generic Sport Car Low Poly" - CC BY 4.0
+Han66st: "Generic Sport Car Low Poly", "Sport Car Low Poly" - CC BY 4.0
+Han66st: "Super Car" - Sketchfab Free Standard licence
+MWHD Models: "Low Poly Dodge Challenger 2008" - CC BY 4.0
+PolyOne Studio: "Free Pack - Car" - CC BY 4.0
 SheldonJ99: "Mazda RX7 Stylised" - CC BY 4.0
 the 86 guy: "Low Poly Car Muscle Car 2 (stanced)" - CC BY 4.0
-AngelGS: "Muscle Car White" - CC BY 4.0
+AngelGS: "Muscle Car White", "Low Poly Nissan Skyline GTR R-34" - CC BY 4.0
 MaG80: "T2 turbo" - CC BY 4.0
 ilvskf: "2027 Nissan Skyline (V38)" - CC BY 4.0
 KrStolorz: "1971 Skoda 110 Super Sport (LP)" - Sketchfab Free Standard licence
 Kayque Rotondo: "Rally Cars Low Poly" (8 cars) - CC0
-
-Also from Sketchfab, author line to be completed:
-"Low Poly Dodge Challenger 2008", "Low Poly Nissan Skyline GTR R-34", "Porsche Panamera Low Poly Stylized",
-"Free Pack - Car", "Free Low Poly Car", "Sports Car", "Super Car", "Sport Car Low Poly"
