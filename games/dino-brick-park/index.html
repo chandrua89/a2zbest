@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPNSQFRDX3"></script><script src="/assets/ga.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/games/lib/three-0.170/build/three.module.min.js","three/addons/":"/games/lib/three-0.170/jsm/"}}</script>
 <style>
 :root{color-scheme:dark;--a:#ffb21a;--w:#f4f1e8}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -51,5 +51,9 @@ button.m{background:var(--a);border-color:var(--a);color:#17120a}button.m:hover{
 <div id="load"><div id="bar"><i></i></div><p id="lt" style="margin:8px 0 0">Starting</p></div>
 <div id="go" class="b hide"><button id="play" class="m">New park</button><button id="cont" class="hide">Continue</button><button id="free">Full park</button><button id="q"></button></div>
 <small>Move WASD · look with the mouse · run Shift · jump Space · use or throw food E · park office B · shoot darts click · binoculars right mouse · change character C · first person V · show or hide help H<br>Dinosaur models by Sketchfab creators including GHZ and Gisduyg. Figure parts from the LDraw parts library (CC BY 4.0). Animal recordings from Freesound and OpenGameArt (CC0). Trees and ground textures from EZ-Tree (MIT). A fan-made game, not connected to any toy or film company.</small></section>
-<script type="module" src="game.js"></script><script src="/games/play.js" data-game="dino-brick-park" data-menu="#menu" data-start="#play,#cont,#free"></script>
+<script>(function(){var m=document.getElementById('lt'),ok=0;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+function no(t){m.textContent=t}
+if(!ok)no('This device or browser cannot show 3D graphics. Open this page in Chrome, Safari or Edge, or try another device.');
+addEventListener('error',function(e){if(!window.__ready&&ok&&(e.message||e.target&&e.target.type=='module'))no('The game could not load. Check your internet and refresh the page.')},true)})()</script>
+<script type="module" src="game.js"></script><script src="/games/play.js" data-game="dino-brick-park" data-menu="#go" data-start="#play,#cont,#free"></script>
 </body></html>

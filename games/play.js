@@ -12,7 +12,7 @@
     if (!m) return;
     var a = document.createElement('a');
     a.href = '/games/'; a.textContent = 'All games';
-    a.style.cssText = 'display:inline-block;align-self:flex-start;padding:12px 4px;margin-top:6px;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px';
+    a.style.cssText = 'display:inline-block;padding:12px 4px;align-self:center;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px';
     m.appendChild(a);
   }
 
