@@ -1,0 +1,22 @@
+RED DOT CITY - CREDITS
+
+Game, city, houses, rooms, cars, aircraft, guns, building pictures and small sounds: made for this game.
+Car, gun and shop names are made up. This game is not connected to any car, gun or game maker.
+
+PEOPLE AND DOGS
+Models, clothes and body movement: Microsoft Rocketbox Avatar Library, Copyright (c) Microsoft Corporation, MIT licence (assets/people-license.txt).
+The models were resized and joined into fewer files.
+
+TREES
+Oak and ash shapes, leaf and bark pictures: EZ-Tree by Daniel Greenheck, MIT licence.
+
+GROUND PICTURES (Poly Haven, polyhaven.com, CC0)
+"Asphalt 02", "Sparse Grass" by Amal Kumar.
+
+RECORDED SOUNDS (freesound.org, listed as CC0 by the GunLib project, github.com/Deases/GunLib)
+IdkMrGarcia, lumikon, qubodup, GFL7, waxsocks, areniporgen, elliotlp, TheRichardGamer, Jaszunio15, LeMudCrab, MultiMax2121, okieactor, Fission9 and others.
+Siren, birds, sea, engine, helicopter, step, splash, cash, voices and crash sounds: shared with Dino Brick Park on this site.
+
+SOFTWARE
+three.js r186, MIT licence. PeerJS 1.5.5, MIT licence.
+Fonts: Anton and Barlow Condensed, SIL Open Font Licence.
