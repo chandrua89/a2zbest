@@ -1,0 +1,8 @@
+Fernfall: what was not made by us, and its licence
+
+Player, raiders, villagers and Mira: body shape from the MakeHuman base mesh and targets, CC0 1.0 (makehumancommunity.org). Clothes, hair, armour and poses are our own.
+3D engine: three.js r170, MIT licence. Copy of the licence: /games/lib/three-0.170/LICENSE
+Fonts: Fraunces and Figtree, SIL Open Font License 1.1 (from the Fontsource packages).
+
+Everything else is our own work: weapons, bear, cats, helicopter, boat, cart, drones, all places, all pictures (painted by code), and all sounds (made by code; the bear voice files come from our own throat model).
+All people, gangs and places are invented.
