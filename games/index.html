@@ -8,13 +8,15 @@
 .tile:hover img{transform:scale(1.04)}.pic{overflow:hidden}
 .tile-in{display:flex;flex-direction:column;flex:1;padding:18px 18px 18px}
 .tile h2{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.15}.tile p{margin:7px 0 16px;color:#c9d3e0;line-height:1.5;font-size:15px}
-.tile b{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--gold2);color:#0c1c30;font-size:16px}
+.tile .plays{margin:auto 0 12px;min-height:24px;font-size:15px;color:#fff;font-variant-numeric:tabular-nums}.tile .plays span{font-size:20px;font-weight:800;color:var(--gold2)}
+.games-top .total{margin-top:14px;min-height:30px;color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums}.games-top .total span{font-size:24px;font-weight:800}
+.tile b{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--gold2);color:#0c1c30;font-size:16px}
 .tile:hover b{background:#f3d88f}.tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .empty{display:grid;place-items:center;height:100%;min-height:150px;border:2px dashed #dccfb1;border-radius:18px;color:#7d7460;font-weight:700;font-size:15px}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:560px){.games-top{padding:26px 0 18px}.tiles li.game{grid-column:1/-1}.empty{min-height:96px}}
 @media(prefers-reduced-motion:reduce){.tile img{transition:none}}
-</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-VPNSQFRDX3"></script><script src="/assets/ga.js"></script></head><body><header class="header"><div class="container nav"><a class="brand" href="/"></a><nav class="links"><a href="/tools/">Money Tools</a><a href="/in/home-kitchen/">Shop Smarter</a><a href="/guides/">Guides</a><a href="/games/">Games</a><a href="/about/">About</a></nav><a class="btn primary" href="/games/snake/">Play Snake</a></div></header><main><div class="container"><section class="games-top"><h1>Free games to play now</h1><p>Pick a game and it opens straight away, on your phone or your computer. No download and no sign-up.</p></section>
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-VPNSQFRDX3"></script><script src="/assets/ga.js"></script></head><body><header class="header"><div class="container nav"><a class="brand" href="/"></a><nav class="links"><a href="/tools/">Money Tools</a><a href="/in/home-kitchen/">Shop Smarter</a><a href="/guides/">Guides</a><a href="/games/">Games</a><a href="/about/">About</a></nav><a class="btn primary" href="/games/snake/">Play Snake</a></div></header><main><div class="container"><section class="games-top"><h1>Free games to play now</h1><p>Pick a game and it opens straight away, on your phone or your computer. No download and no sign-up.</p><p class="total" id="total"></p></section>
 <ul class="tiles" id="tiles"><li class="game"><a class="tile" href="/games/snake/"><div class="tile-in"><h2>Snake Hunt</h2><b>Play</b></div></a></li><li class="game"><a class="tile" href="/games/dino-brick-park/"><div class="tile-in"><h2>Dino Brick Park</h2><b>Play</b></div></a></li></ul></div>
 <script>
 /* Tiles come from /games/games.json. To add a game, add one line there. */
@@ -23,6 +25,21 @@ fetch('/games/games.json').then(function(r){return r.json()}).then(function(d){
   function add(tag,cls,parent,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e}
   d.games.forEach(function(g,i){var li=add('li','game',ul),a=add('a','tile',li);a.href='/games/'+g.slug+'/'+q;
     var im=add('img','',add('div','pic',a));im.src=g.thumb;im.alt='';im.width=1200;im.height=630;if(i>5)im.loading='lazy';
-    var t=add('div','tile-in',a);add('h2','',t,g.name);add('p','',t,g.text);add('b','',t,'Play')});
-  for(var n=d.games.length;n<d.slots;n++)add('div','empty',add('li','',ul),'New game soon')});
+    var t=add('div','tile-in',a);add('h2','',t,g.name);add('p','',t,g.text);add('p','plays',t).id='n-'+g.slug;add('b','',t,'Play')});
+  for(var n=d.games.length;n<d.slots;n++)add('div','empty',add('li','',ul),'New game soon');
+  counts(d.games);setInterval(function(){if(!document.hidden)counts(d.games)},30000)});
+/* Play counter: real totals from our own database. If it cannot be reached, the tiles simply show no number. */
+var seen={};
+function show(el,key,to,after){
+  if(!el||!to)return;var from=seen[key]||0;if(from===to)return;seen[key]=to;
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now();
+  el.textContent='';if(key!=='*')el.append('Played ');var n=document.createElement('span');el.append(n,after);
+  (function step(t){var k=calm?1:Math.min(1,Math.max(0,(t-t0)/900));k=1-Math.pow(1-k,3);n.textContent=Math.round(from+(to-from)*k).toLocaleString('en-IN');if(k<1)requestAnimationFrame(step)})(t0);
+}
+function counts(games){
+  fetch('https://isifajsinifvazeqworw.supabase.co/rest/v1/rpc/game_counts',{method:'POST',headers:{apikey:'sb_publishable_pgkUW6wFu7zpKr1XV6pZgA_uIzaL3BP','Content-Type':'application/json'},body:'{}'})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){var sum=0;
+    games.forEach(function(g){var n=+c[g.slug]||0;sum+=n;show(document.getElementById('n-'+g.slug),g.slug,n,n===1?' time':' times')});
+    show(document.getElementById('total'),'*',sum,' games played so far')}).catch(function(){});
+}
 </script></main><footer class="footer"><div class="container footer-grid"><div><a class="brand" href="/"></a><p>Smart decision tools, practical buying guides and quick games.</p></div><div class="footer-links"><a href="/">Home</a><a href="/tools/">Tools</a><a href="/games/">Games</a><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></div><div class="disclosure"><b>How we count plays</b><p>We count plays with a random number, never your name. See the <a href="/privacy/">privacy page</a>.</p></div></div></footer></body></html>
